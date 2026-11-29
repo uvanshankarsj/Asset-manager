@@ -48,7 +48,7 @@ You do not need to create the database or tables yourself. They are created auto
 | Command | What it does |
 |---|---|
 | `npm install` | Installs everything (frontend and backend) |
-| `npm run setup` | Asks for your MongoDB details, tests them and writes `backed/.env` |
+| `npm run setup` | Asks for your MongoDB details, tests them and writes `backend/.env` |
 | `npm start` | Runs the backend (port 3001) and the frontend (port 5173) together |
 | `npm run build` | Type-checks and builds the frontend into `dist/` |
 | `npm run lint` | Runs ESLint |
@@ -60,7 +60,7 @@ You do not need to create the database or tables yourself. They are created auto
 
 ## Configuration
 
-`npm run setup` writes `backed/.env`. You can also copy `backed/.env.example` and edit it by hand.
+`npm run setup` writes `backend/.env`. You can also copy `backend/.env.example` and edit it by hand.
 
 | Variable | Meaning |
 |---|---|
@@ -75,9 +75,9 @@ You do not need to create the database or tables yourself. They are created auto
 | `MONGO_URI` | Optional. A full connection string that replaces the three `MONGO_*` values above |
 | `MONGO_CERT_PATH` | Optional. Client certificate, if you use certificate authentication |
 
-If you run the backend somewhere other than `http://localhost:3001`, set `VITE_API_URL` for the frontend (for example in a `.env` file in the project root).
+If you run the backend somewhere other than `http://localhost:3001`, set `VITE_API_URL` for the frontend (for example in `frontend/.env`).
 
-`backed/.env` holds your password. It is git-ignored, so it never gets committed. Do not share it.
+`backend/.env` holds your password. It is git-ignored, so it never gets committed. Do not share it.
 
 ## API
 
@@ -104,7 +104,7 @@ Everything under `/api` except `/api/auth/register` and `/api/auth/login` needs 
 | `Authentication failed` | Use the Database User from Atlas > Database Access, not your Atlas login. Re-run `npm run setup` to re-enter it. |
 | `Cluster address not found` | Copy the address again from Atlas > Connect > Drivers. |
 | `Could not reach the cluster` | Add your current IP in Atlas > Network Access. Your IP changes on a new network. |
-| `Port 3001 / 5173 already in use` | Close the other app using it, or set `PORT` in `backed/.env`. |
+| `Port 3001 / 5173 already in use` | Close the other app using it, or set `PORT` in `backend/.env`. |
 | The page shows "Could not load data from the server" | The backend is not running. Use `npm start`, which runs both. |
 
 ## Tests
@@ -124,11 +124,14 @@ Add `SCREENSHOTS=1` to also save screenshots of the home screen to `tests/e2e/sc
 ## Project layout
 
 ```
-src/            React frontend
-backed/         Express + MongoDB backend
-scripts/        Setup and claim-data scripts
-tests/e2e/      API end-to-end tests
-tests/ui/       Browser tests (Edge)
-tests/demo/     Demo video and the script that records it
+frontend/          React + Vite app (its own package.json)
+  src/             App code: components, api.ts, validation.ts
+  public/          Icons and images
+backend/           Express + MongoDB API (its own package.json and .env)
+scripts/           Setup and claim-data scripts
+tests/e2e/         API end-to-end tests
+tests/ui/          Browser tests (Edge)
+tests/demo/        Demo video and the script that records it
 test-screenshots/  Screenshots from manual and browser testing
+package.json       Root scripts that install and run both apps together
 ```

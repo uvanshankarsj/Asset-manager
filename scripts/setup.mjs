@@ -1,5 +1,5 @@
 // Interactive setup: asks for the MongoDB Atlas username / password / cluster,
-// checks the connection, then writes backed/.env.
+// checks the connection, then writes backend/.env.
 //
 //   npm run setup
 //   npm run setup -- --username me --password secret --cluster cluster0.abc12.mongodb.net [--db name] [--force]
@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const backend = path.join(root, "backed");
+const backend = path.join(root, "backend");
 const requireBackend = createRequire(path.join(backend, "package.json"));
 
 const args = {};

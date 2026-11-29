@@ -27,7 +27,7 @@ dist-ssr
 *.lua
 
 # Backend: keep the code, never commit secrets or build output
-backed/.env
-backed/dist
+backend/.env
+backend/dist
 *.pem
 tests/e2e/screenshots/

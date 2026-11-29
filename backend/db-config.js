@@ -22,7 +22,7 @@ function getMongoUri(env = process.env) {
 
   const missing = ['MONGO_USERNAME', 'MONGO_PASSWORD', 'MONGO_CLUSTER'].filter((k) => !env[k]);
   if (missing.length) {
-    throw new Error(`Missing ${missing.join(', ')} in backed/.env. Run "npm run setup" to create it.`);
+    throw new Error(`Missing ${missing.join(', ')} in backend/.env. Run "npm run setup" to create it.`);
   }
   const user = encodeURIComponent(env.MONGO_USERNAME);
   const pass = encodeURIComponent(env.MONGO_PASSWORD);

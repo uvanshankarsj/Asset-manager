@@ -19,7 +19,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const backendDir = path.resolve(here, "../../backed");
+const backendDir = path.resolve(here, "../../backend");
 const requireBackend = createRequire(path.join(backendDir, "package.json"));
 const mongoose = requireBackend("mongoose");
 requireBackend("dotenv").config({ path: path.join(backendDir, ".env"), quiet: true });
@@ -140,7 +140,7 @@ describe("FD / SIP pending-action flow", () => {
     const reachable = await fetch(`${API}/api/message`).catch(() => null);
     assert.ok(
       reachable,
-      `Backend not reachable at ${API}. Start it with: cd backed && npm start`
+      `Backend not reachable at ${API}. Start it with: cd backend && npm start`
     );
     token = await signUp();
 

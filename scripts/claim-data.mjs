@@ -13,7 +13,7 @@ if (!email) {
   process.exit(1);
 }
 
-const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../backed");
+const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../backend");
 const requireBackend = createRequire(path.join(backendDir, "package.json"));
 const mongoose = requireBackend("mongoose");
 requireBackend("dotenv").config({ path: path.join(backendDir, ".env"), quiet: true });

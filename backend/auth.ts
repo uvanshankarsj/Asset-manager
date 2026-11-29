@@ -18,7 +18,7 @@ declare global {
 // Without it a random secret is used and everyone is logged out on restart.
 const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
 if (!process.env.JWT_SECRET) {
-  console.warn('JWT_SECRET is not set in backed/.env. Logins will reset whenever the server restarts.');
+  console.warn('JWT_SECRET is not set in backend/.env. Logins will reset whenever the server restarts.');
 }
 const TOKEN_TTL = '7d';
 

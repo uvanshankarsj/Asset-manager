@@ -4,42 +4,23 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "postinstall": "cd backed && npm install",
+    "postinstall": "cd backend && npm install && cd ../frontend && npm install",
     "setup": "node scripts/setup.mjs",
     "claim-data": "node scripts/claim-data.mjs",
-    "start": "concurrently -k -n backend,frontend -c blue,green \"cd backed && npm start\" \"npm run dev\"",
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "start": "concurrently -k -n backend,frontend -c blue,green \"npm --prefix backend start\" \"npm --prefix frontend run dev\"",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint && npm --prefix backend run lint",
+    "preview": "npm --prefix frontend run preview",
     "test:e2e": "node --test tests/e2e/*.test.mjs",
     "test:ui": "node tests/ui/ui-test.mjs && node tests/ui/sidebar-check.mjs",
-    "demo": "node tests/demo/record-demo.mjs",
-    "preview": "vite preview"
+    "demo": "node tests/demo/record-demo.mjs"
   },
   "engines": {
     "node": ">=20"
   },
-  "dependencies": {
-    "bootstrap": "^5.3.3",
-    "chart.js": "^4.4.9",
-    "react": "^19.0.0",
-    "react-chartjs-2": "^5.3.0",
-    "react-dom": "^19.0.0"
-  },
   "devDependencies": {
-    "@eslint/js": "^9.21.0",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^10.0.6",
-    "eslint": "^9.21.0",
-    "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-react-refresh": "^0.4.19",
-    "globals": "^15.15.0",
-    "prettier": "^3.5.3",
-    "puppeteer-core": "^25.16.0",
-    "typescript": "~5.7.2",
-    "typescript-eslint": "^8.24.1",
-    "vite": "^6.2.0"
+    "puppeteer-core": "^25.16.0"
   }
 }

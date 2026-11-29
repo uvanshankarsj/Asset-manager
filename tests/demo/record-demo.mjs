@@ -17,9 +17,9 @@ const VIDEO = path.join(OUT_DIR, "expensio-demo.mp4");
 const APP = "http://localhost:5173";
 const EDGE = process.env.EDGE_PATH || "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 
-const requireBackend = createRequire(path.join(ROOT, "backed", "package.json"));
+const requireBackend = createRequire(path.join(ROOT, "backend", "package.json"));
 const mongoose = requireBackend("mongoose");
-requireBackend("dotenv").config({ path: path.join(ROOT, "backed", ".env"), quiet: true });
+requireBackend("dotenv").config({ path: path.join(ROOT, "backend", ".env"), quiet: true });
 const dbConfig = requireBackend("./db-config.js");
 
 const EMAIL = `demo_${Date.now()}@example.test`;
