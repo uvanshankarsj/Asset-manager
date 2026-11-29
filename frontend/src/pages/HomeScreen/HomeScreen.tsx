@@ -12,21 +12,23 @@ import {
   type RecentActivity,
 } from "../../api";
 import { useToast } from "../../components/Toast";
+import { activityLabel } from "../../utils/activityLabel";
+import { isReady, loadAiSettings, type AiSettings } from "../../ai/settings";
+import { useAnalysis } from "./useAnalysis";
+import AnalysisResult from "./AnalysisResult";
 
-function HomeScreen() {
+type HomeScreenProps = {
+  userId: string;
+  onOpenSettings: () => void;
+};
+
+function HomeScreen({ userId, onOpenSettings }: HomeScreenProps) {
   const todayUtc = () => new Date().toISOString().slice(0, 10);
   const isDue = (a: PendingAction) => new Date(a.date) <= new Date();
   const actionLabel = (a: PendingAction) => {
     if (a.type === "FD_MATURITY") return isDue(a) ? "FD matured" : "FD maturing";
     if (!isDue(a)) return "SIP due";
     return a.date.slice(0, 10) === todayUtc() ? "SIP due today" : "SIP overdue";
-  };
-  const ACTIVITY_LABEL: Record<RecentActivity["type"], string> = {
-    NEW_FD: "New FD started",
-    SIP_STARTED: "SIP started",
-    FD_CLOSED: "FD closed",
-    SIP_PAID: "SIP paid",
-    ADDED: "Investment added",
   };
   const formatDate = (d: string) =>
     new Date(d).toLocaleDateString("en-IN", {
@@ -41,6 +43,24 @@ function HomeScreen() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const toast = useToast();
+  const analysis = useAnalysis();
+  const [aiSettings, setAiSettings] = useState<AiSettings | null>(null);
+
+  // Read the saved AI connection at click time, so changes made in Settings are picked up
+  const startAnalysis = () => {
+    const settings = loadAiSettings(userId);
+    if (!isReady(settings)) {
+      toast.error("Add your AI provider and key in Settings first.");
+      onOpenSettings();
+      return;
+    }
+    setAiSettings(settings);
+    analysis.run(settings);
+  };
+  const closeAnalysis = () => {
+    analysis.stop();
+    setAiSettings(null);
+  };
 
   const loadAll = useCallback(
     () =>
@@ -113,6 +133,17 @@ function HomeScreen() {
             color: "rgb(205, 201, 200)",
           }}
         >
+          <div className="home-toolbar">
+            <span>Get a plain-language look at your spending and savings.</span>
+            <button
+              type="button"
+              className="btn btn-success"
+              onClick={startAnalysis}
+              disabled={analysis.state.status === "running"}
+            >
+              {analysis.state.status === "running" ? "Analysing..." : "Analyse my portfolio"}
+            </button>
+          </div>
           <div className="row" style={{ flex: 1, minHeight: 0 }}>
             <div
               className="col home-panel"
@@ -220,7 +251,7 @@ function HomeScreen() {
                         minWidth: 0,
                       }}
                     >
-                      {ACTIVITY_LABEL[e.type]} - {e.subject}
+                      {activityLabel(e)} - {e.subject}
                     </span>
                     <span style={{ flexShrink: 0, whiteSpace: "nowrap" }}>
                       {e.amount ?? ""}
@@ -286,6 +317,18 @@ function HomeScreen() {
           </div>
         </div>
       </div>
+      {aiSettings && (
+        <AnalysisResult
+          settings={aiSettings}
+          state={analysis.state}
+          onRunAgain={() => analysis.run(aiSettings)}
+          onClose={closeAnalysis}
+          onOpenSettings={() => {
+            closeAnalysis();
+            onOpenSettings();
+          }}
+        />
+      )}
     </>
   );
 }

@@ -16,6 +16,7 @@ Built with React 19 + TypeScript + Vite (frontend) and Express 5 + MongoDB Atlas
 - **Edit records**: change names, dates, amounts, quantities and tickers from a modal.
 - **Validation and feedback**: inline field errors, toast messages for success and failure, loading states, and a "session expired" logout on a 401.
 - **Responsive layout**: on screens under 768px the sidebar becomes a slide-in menu and pages scroll normally.
+- **AI analysis**: an "Analyse my portfolio" button sends a summary of your data to your own AI provider (Anthropic, OpenAI, OpenRouter, Groq or a local Ollama) and shows a plain-language report. Your key stays in your browser. See [AI analysis](#ai-analysis-bring-your-own-key).
 
 ## Quick start
 
@@ -58,6 +59,57 @@ You do not need to create the database or tables yourself. They are created auto
 `npm run setup` can also run without prompts:
 `npm run setup -- --username me --password secret --cluster cluster0.abc12.mongodb.net --db asset_manager`
 
+## AI analysis (bring your own key)
+
+The **Analyse my portfolio** button on the Home page gives a short, plain-language report on your spending and savings: where your money goes, ways to save, your investment mix and what is coming up. Expensio has no AI of its own. Each user connects their own provider in **Settings > AI assistant**, so there is no shared AI and no AI bill for whoever runs the app.
+
+### Setting it up
+
+1. Open **Settings** and pick a provider.
+2. Fill in the model and, for cloud providers, your API key. Press **Test connection**, then **Save**.
+3. Go to **Home** and press **Analyse my portfolio**.
+
+| Provider | Service address | Where to get a key |
+|---|---|---|
+| Anthropic (Claude) | `https://api.anthropic.com` | console.anthropic.com > API keys |
+| OpenAI | `https://api.openai.com/v1` | platform.openai.com > API keys |
+| OpenRouter | `https://openrouter.ai/api/v1` | openrouter.ai > Keys |
+| Groq | `https://api.groq.com/openai/v1` | console.groq.com > API Keys |
+| Ollama (on your computer) | `http://localhost:11434/v1` | No key needed |
+| Other | Any OpenAI-compatible `/chat/completions` service, e.g. LM Studio | Depends on the service |
+
+**Ollama** keeps everything on your own computer. Install it, pull a model (for example `ollama pull llama3.2`), and start it with the site's address allowed so the browser may call it:
+
+```bash
+# Windows (PowerShell): $env:OLLAMA_ORIGINS="http://localhost:5173"; ollama serve
+OLLAMA_ORIGINS=http://localhost:5173 ollama serve
+```
+
+Use your hosted site's address instead of `http://localhost:5173` once the app is deployed.
+
+### What is shared, and where the key is kept
+
+- **Your key stays in your browser.** It is never sent to the Expensio server. By default it is kept for the current session only and forgotten when you close the tab or log out. Tick **Remember on this device** to keep it; only do that on your own device.
+- **What the AI receives** (cloud providers only): a summary built by the backend (`GET /api/insights/summary`): totals, your investment mix and holdings, assets, your top expenses from the last 90 days with monthly totals, and FD maturities and SIP dates due in the next 60 days. Names and amounts are included; your email, password and account id are not.
+- **With Ollama nothing leaves your computer.**
+- The browser calls the provider directly with your key. Your Expensio login token is never sent to the provider.
+- Each analysis is one request billed to your own provider account. It only runs when you press the button.
+
+### Changing the prompt
+
+The instructions sent with every analysis are in `frontend/src/ai/prompt.ts`. They tell the AI to use only the numbers given, to focus on spending and saving, and never to recommend buying or selling specific investments. A model can still slip, so the page also shows a caution note when a reply mentions buying or selling investments, and every report carries a "not investment advice" disclaimer.
+
+### If it doesn't work
+
+| Message | Fix |
+|---|---|
+| "rejected the API key" | Check the key in Settings; make sure it belongs to the chosen provider. |
+| "Model not found" | Copy the exact model name from your provider's model list. |
+| "Rate or usage limit reached" / "out of credit" | Wait a minute, or add credit to your provider account. |
+| "Could not reach ..." | Check the service address. For Ollama, make sure it is running with `OLLAMA_ORIGINS` set. Some providers block requests sent straight from a browser; try another provider. |
+
+If you host the frontend with a Content-Security-Policy, allow your users' AI providers in `connect-src`.
+
 ## Configuration
 
 `npm run setup` writes `backend/.env`. You can also copy `backend/.env.example` and edit it by hand.
@@ -96,6 +148,7 @@ Everything under `/api` except `/api/auth/register` and `/api/auth/login` needs 
 | `GET /api/investments/prices`, `GET /api/stocks/search` | Live share prices, ticker search |
 | `GET /api/assets`, `POST /api/assets`, `PUT` / `DELETE /api/assets/:id` | Manage assets |
 | `GET /api/activity/recent`, `GET /api/activity/all` | Transaction log |
+| `GET /api/insights/summary` | Summary of the user's data for the AI analysis (computed totals, holdings, top expenses, upcoming dates) |
 
 ## Troubleshooting
 
@@ -109,13 +162,13 @@ Everything under `/api` except `/api/auth/register` and `/api/auth/login` needs 
 
 ## Tests
 
-`npm run test:e2e` runs against the real backend and database. It registers throwaway users and creates temporary records (named `__test_...`), simulates dates passing, and deletes everything afterwards. It checks FD maturity, SIP payment, the Recent Transactions log, totals, guards against repeated actions, per-account data isolation, profile pictures and record editing.
+`npm run test:e2e` runs against the real backend and database. It registers throwaway users and creates temporary records (named `__test_...`), simulates dates passing, and deletes everything afterwards. It checks FD maturity, SIP payment, the Recent Transactions log, totals, guards against repeated actions, per-account data isolation, profile pictures, record editing, and every number in the AI analysis summary.
 
 Add `SCREENSHOTS=1` to also save screenshots of the home screen to `tests/e2e/screenshots/` (needs the app running and Microsoft Edge).
 
 ### Browser tests
 
-`npm run test:ui` drives the real app in Microsoft Edge with a throwaway account (login, add / edit / delete records, validation, profile photo, mobile menu, and that Log out is always visible at many window sizes). Start the app first with `npm start`. Set `EDGE_PATH` if Edge is installed somewhere else. The account and its data are deleted afterwards.
+`npm run test:ui` drives the real app in Microsoft Edge with a throwaway account (login, add / edit / delete records, validation, profile photo, mobile menu, that Log out is always visible at many window sizes, and the AI analysis flow). The AI check uses a small fake AI server, so it needs no real key and costs nothing. Start the app first with `npm start`. Set `EDGE_PATH` if Edge is installed somewhere else. The account and its data are deleted afterwards.
 
 ### Demo video
 
@@ -126,17 +179,18 @@ Add `SCREENSHOTS=1` to also save screenshots of the home screen to `tests/e2e/sc
 ```
 frontend/          React + Vite app (its own package.json)
   src/
-    pages/         One folder per screen: HomeScreen, Expenses, Assets, Investments, Login
+    pages/         One folder per screen: HomeScreen, Expenses, Assets, Investments, Settings, Login
     components/    Shared UI (Modal, Toast, FormErrors) and layout/ (Sidebar, menu, profile, page switcher)
     api/           Calls to the backend, one file per area (auth, transactions, assets, investments)
-    utils/         Form validation
+    ai/            AI analysis: the fixed prompt, provider settings, and one adapter per provider type
+    utils/         Form validation, activity labels
   public/          Icons and images
 backend/           Express + MongoDB API (its own package.json and .env)
   src/
     index.ts       Connects to the database and starts the server
     app.ts         Builds the Express app: middleware in order, then the routes
-    routes/        One file per URL group (auth, expenses, assets, investments, activity)
-    services/      Business logic and database queries (FD / SIP rules, share prices, ...)
+    routes/        One file per URL group (auth, expenses, assets, investments, activity, insights)
+    services/      Business logic and database queries (FD / SIP rules, share prices, AI summary, ...)
     models/        Mongoose schemas: User, Transaction, Activity, Asset
     middleware/    requireAuth (JWT check), security (helmet, CORS, rate limits)
     config/        Database connection settings

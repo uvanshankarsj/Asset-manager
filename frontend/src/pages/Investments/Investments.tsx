@@ -14,6 +14,7 @@ import EditInvestment from "./EditInvestment";
 import FormErrors from "../../components/FormErrors";
 import { useToast } from "../../components/Toast";
 import { validateInvestment, type Errors } from "../../utils/validation";
+import { activityLabel } from "../../utils/activityLabel";
 
 const FILTERS = ["All", "FD", "Mutual Funds", "share"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -26,14 +27,6 @@ const FILTER_LABEL: Record<Filter, string> = {
 const SIP_SUFFIX = " (SIP instalment)";
 const UPCOMING_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-const ACTIVITY_LABEL: Record<RecentActivity["type"], string> = {
-  NEW_FD: "New FD started",
-  SIP_STARTED: "SIP started",
-  FD_CLOSED: "FD closed",
-  SIP_PAID: "SIP paid",
-  ADDED: "Investment added",
-};
 
 const fieldStyle: React.CSSProperties = {
   padding: "10px",
@@ -586,7 +579,7 @@ const Investments: React.FC = () => {
                   {activity.map((a) => (
                     <tr key={a._id}>
                       <td>{formatDate(a.date)}</td>
-                      <td>{ACTIVITY_LABEL[a.type]}</td>
+                      <td>{activityLabel(a)}</td>
                       <td>{a.subject}</td>
                       <td>
                         {a.amount !== undefined ? formatAmount(a.amount) : ""}

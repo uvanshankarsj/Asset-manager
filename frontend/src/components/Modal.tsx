@@ -4,10 +4,11 @@ type ModalProps = {
   title: string;
   onClose: () => void;
   children: React.ReactNode;
+  wide?: boolean; // for longer content such as the AI analysis
 };
 
 // Dark dialog over the page. Clicking outside it or pressing Escape closes it.
-const Modal: React.FC<ModalProps> = ({ title, onClose, children }) => {
+const Modal: React.FC<ModalProps> = ({ title, onClose, children, wide }) => {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -33,7 +34,7 @@ const Modal: React.FC<ModalProps> = ({ title, onClose, children }) => {
         aria-label={title}
         style={{
           width: "100%",
-          maxWidth: "520px",
+          maxWidth: wide ? "760px" : "520px",
           maxHeight: "100%",
           overflowY: "auto",
           backgroundColor: "rgb(0, 0, 0)",

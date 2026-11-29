@@ -13,7 +13,7 @@
     "lint": "npm --prefix frontend run lint && npm --prefix backend run lint",
     "preview": "npm --prefix frontend run preview",
     "test:e2e": "node --test tests/e2e/*.test.mjs",
-    "test:ui": "node tests/ui/ui-test.mjs && node tests/ui/sidebar-check.mjs",
+    "test:ui": "node tests/ui/ui-test.mjs && node tests/ui/sidebar-check.mjs && node tests/ui/ai-check.mjs",
     "demo": "node tests/demo/record-demo.mjs"
   },
   "engines": {

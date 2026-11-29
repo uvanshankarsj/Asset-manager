@@ -10,7 +10,7 @@ export async function logActivity(userId: string, type: ActivityType, subject: s
 }
 
 export async function getRecentActivity(userId: string, limit = 8) {
-  return Activity.find({ userId }, 'type subject amount date').sort({ date: -1 }).limit(limit).lean();
+  return Activity.find({ userId }, 'type subject category amount date').sort({ date: -1 }).limit(limit).lean();
 }
 
 export async function getAllActivity(userId: string, limit = 100) {

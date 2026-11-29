@@ -228,3 +228,138 @@
     max-width: none;
   }
 }
+
+/* ---------- Home: AI analysis ---------- */
+.home-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 1% 10px;
+}
+.home-toolbar span {
+  color: rgb(160, 157, 156);
+  font-size: 0.95rem;
+}
+.analysis-meta {
+  color: rgb(160, 157, 156);
+  font-size: 0.85rem;
+  margin-top: -10px;
+}
+.analysis-waiting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+}
+.analysis-report h5 {
+  margin: 18px 0 8px;
+  color: rgb(5, 186, 162);
+}
+.analysis-report h5:first-child {
+  margin-top: 0;
+}
+.analysis-report ul {
+  padding-left: 20px;
+  margin-bottom: 8px;
+}
+.analysis-report li,
+.analysis-report p {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.analysis-disclaimer {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: rgb(160, 157, 156);
+}
+.ai-advice-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgb(255, 193, 7);
+  border-radius: 8px;
+  color: rgb(255, 213, 79);
+  font-size: 0.9rem;
+}
+.analysis-error {
+  padding: 12px;
+  border: 1px solid tomato;
+  border-radius: 8px;
+  color: tomato;
+}
+.analysis-error p {
+  margin-bottom: 10px;
+}
+.analysis-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* ---------- Settings ---------- */
+.settings-section {
+  max-width: 640px;
+}
+.settings-intro {
+  color: rgb(160, 157, 156);
+}
+.settings-field {
+  display: block;
+  margin-bottom: 14px;
+}
+.settings-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.settings-hint {
+  display: block;
+  margin-top: 4px;
+  color: rgb(160, 157, 156);
+}
+.settings-key-row {
+  display: flex;
+  gap: 8px;
+}
+.settings-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 6px 0 14px;
+  cursor: pointer;
+}
+.settings-check input {
+  margin-top: 5px;
+}
+.settings-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.ai-privacy-note {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-left: 3px solid rgb(255, 193, 7);
+  background-color: rgb(30, 29, 29);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.ai-privacy-note.local {
+  border-left-color: rgb(25, 135, 84);
+}
+
+@media (max-width: 767.98px) {
+  .home-toolbar {
+    justify-content: stretch;
+    margin: 0 0 10px;
+  }
+  .home-toolbar button {
+    width: 100%;
+  }
+  .analysis-actions button {
+    flex: 1;
+  }
+}

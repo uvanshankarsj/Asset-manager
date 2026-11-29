@@ -5,6 +5,7 @@ export type RecentActivity = {
   _id: string;
   type: "NEW_FD" | "SIP_STARTED" | "FD_CLOSED" | "SIP_PAID" | "ADDED";
   subject: string;
+  category?: string; // missing on very old log entries
   amount?: number;
   date: string;
 };

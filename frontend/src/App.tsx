@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import { useToast } from "./components/Toast";
 import { useCallback, useEffect, useState } from "react";
 import { TABS } from "./App.interface";
+import { forgetSessionAiSettings } from "./ai/settings";
 import {
   fetchMe,
   getToken,
@@ -22,6 +23,7 @@ function App() {
 
   const logout = useCallback(() => {
     setToken(null);
+    forgetSessionAiSettings(); // an AI key the user didn't ask to remember goes with the session
     setUser(null);
     setSelectedTab(TABS.HOME);
     setMenuOpen(false);
@@ -81,7 +83,7 @@ function App() {
         />
       </aside>
       <main className="app-content">
-        <Content selectedTab={selectedTab} />
+        <Content selectedTab={selectedTab} userId={user.id} onNavigate={setSelectedTab} />
       </main>
     </div>
   );

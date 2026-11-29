@@ -3,16 +3,19 @@ import Assets from "../../pages/Assets";
 import Expenses from "../../pages/Expenses";
 import Investments from "../../pages/Investments";
 import HomeScreen from "../../pages/HomeScreen/HomeScreen";
+import Settings from "../../pages/Settings";
 
 type ContentProps = {
   selectedTab: TABS;
+  userId: string;
+  onNavigate: (tab: TABS) => void;
 };
 export const Content = (props: ContentProps) => {
   switch (props.selectedTab) {
     case TABS.HOME:
       return (
         <div>
-          <HomeScreen />
+          <HomeScreen userId={props.userId} onOpenSettings={() => props.onNavigate(TABS.SETTINGS)} />
         </div>
       );
     case TABS.EXPENSES:
@@ -22,7 +25,7 @@ export const Content = (props: ContentProps) => {
     case TABS.INVESTMENTS:
       return <Investments />;
     case TABS.SETTINGS:
-      return <div>Settings</div>;
+      return <Settings userId={props.userId} />;
     case TABS.SUPPORT:
       return <div>Support</div>;
     default:
