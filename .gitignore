@@ -31,3 +31,9 @@ backend/.env
 backend/dist
 *.pem
 tests/e2e/screenshots/
+
+# Local tooling and personal notes (kept on disk, never committed)
+.claude/
+.agents/
+skills-lock.json
+wifi change need to be done.md
