@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const rb = createRequire(path.join(ROOT, "backend", "package.json"));
 const mongoose = rb("mongoose");
 rb("dotenv").config({ path: path.join(ROOT, "backend", ".env"), quiet: true });
-const cfg = rb("./db-config.js");
+const cfg = rb("./src/config/db-config.js");
 const API = process.env.API_URL ?? "http://localhost:3001", APP = process.env.APP_URL ?? "http://localhost:5173";
 const EDGE = process.env.EDGE_PATH || "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const EMAIL = `sb_${Date.now()}@example.test`;

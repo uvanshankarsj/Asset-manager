@@ -125,9 +125,21 @@ Add `SCREENSHOTS=1` to also save screenshots of the home screen to `tests/e2e/sc
 
 ```
 frontend/          React + Vite app (its own package.json)
-  src/             App code: components, api.ts, validation.ts
+  src/
+    pages/         One folder per screen: HomeScreen, Expenses, Assets, Investments, Login
+    components/    Shared UI (Modal, Toast, FormErrors) and layout/ (Sidebar, menu, profile, page switcher)
+    api/           Calls to the backend, one file per area (auth, transactions, assets, investments)
+    utils/         Form validation
   public/          Icons and images
 backend/           Express + MongoDB API (its own package.json and .env)
+  src/
+    index.ts       Connects to the database and starts the server
+    app.ts         Builds the Express app: middleware in order, then the routes
+    routes/        One file per URL group (auth, expenses, assets, investments, activity)
+    services/      Business logic and database queries (FD / SIP rules, share prices, ...)
+    models/        Mongoose schemas: User, Transaction, Activity, Asset
+    middleware/    requireAuth (JWT check), security (helmet, CORS, rate limits)
+    config/        Database connection settings
 scripts/           Setup and claim-data scripts
 tests/e2e/         API end-to-end tests
 tests/ui/          Browser tests (Edge)

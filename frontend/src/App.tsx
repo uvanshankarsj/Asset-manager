@@ -1,6 +1,6 @@
-import Sidebar from "./components/Sidebar";
-import Content from "./components/Content";
-import Login from "./components/Login";
+import Sidebar from "./components/layout/Sidebar";
+import Content from "./components/layout/Content";
+import Login from "./pages/Login";
 import { useToast } from "./components/Toast";
 import { useCallback, useEffect, useState } from "react";
 import { TABS } from "./App.interface";

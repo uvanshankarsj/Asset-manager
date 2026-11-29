@@ -20,7 +20,7 @@ const EDGE = process.env.EDGE_PATH || "C:/Program Files (x86)/Microsoft/Edge/App
 const requireBackend = createRequire(path.join(ROOT, "backend", "package.json"));
 const mongoose = requireBackend("mongoose");
 requireBackend("dotenv").config({ path: path.join(ROOT, "backend", ".env"), quiet: true });
-const dbConfig = requireBackend("./db-config.js");
+const dbConfig = requireBackend("./src/config/db-config.js");
 
 const results = [];
 const check = (name, ok, detail = "") => {

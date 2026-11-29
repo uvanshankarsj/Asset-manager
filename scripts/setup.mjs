@@ -28,7 +28,7 @@ for (let i = 2; i < process.argv.length; i++) {
 
 let config, mongoose;
 try {
-  config = requireBackend("./db-config.js");
+  config = requireBackend("./src/config/db-config.js");
   mongoose = requireBackend("mongoose");
 } catch {
   console.error('Backend dependencies are missing. Run "npm install" first.');

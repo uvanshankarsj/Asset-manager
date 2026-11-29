@@ -17,7 +17,7 @@ const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".
 const requireBackend = createRequire(path.join(backendDir, "package.json"));
 const mongoose = requireBackend("mongoose");
 requireBackend("dotenv").config({ path: path.join(backendDir, ".env"), quiet: true });
-const dbConfig = requireBackend("./db-config.js");
+const dbConfig = requireBackend("./src/config/db-config.js");
 
 await mongoose.connect(dbConfig.getMongoUri(), dbConfig.getConnectOptions());
 try {

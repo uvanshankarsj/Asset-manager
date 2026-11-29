@@ -23,7 +23,7 @@ const backendDir = path.resolve(here, "../../backend");
 const requireBackend = createRequire(path.join(backendDir, "package.json"));
 const mongoose = requireBackend("mongoose");
 requireBackend("dotenv").config({ path: path.join(backendDir, ".env"), quiet: true });
-const dbConfig = requireBackend("./db-config.js");
+const dbConfig = requireBackend("./src/config/db-config.js");
 
 const API = process.env.API_URL ?? "http://localhost:3001";
 const FRONTEND = process.env.FRONTEND_URL ?? "http://localhost:5173";
