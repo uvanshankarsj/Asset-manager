@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    env_file: ./backend/.env            # Atlas credentials, JWT_SECRET (never baked into the image)
+    environment:
+      PORT: 3001
+      CORS_ORIGIN: http://localhost:8080
+      MONGO_CERT_PATH: /run/secrets/mongo-cert.pem   # overrides the host path in .env
+    volumes:
+      - ./backend/X509-cert-8327028481549059614.pem:/run/secrets/mongo-cert.pem:ro
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:3001
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
